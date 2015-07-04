@@ -13,7 +13,9 @@ Jobs have a couple of properties which define their behavior on different cases.
 
 * **Retry Logic** If a job throws an exception while running, Job Manager calls [shouldReRunOnThrowable][1] method to decide if the job should be re-tried or cancelled. If job reaches retry limit (by default [20][2]), Job Manager will automatically cancel it without calling [shouldReRunOnThrowable][1] but will call [onCancel][3] method. You can override retry count per job by overriding [getRetryLimit][4] method.
 
-[1]: http://path.github.io/android-priority-jobqueue/javadoc/com/path/android/jobqueue/BaseJob.html#shouldReRunOnThrowable(java.lang.Throwable)
-[2]: http://path.github.io/android-priority-jobqueue/javadoc/
-[3]: http://path.github.io/android-priority-jobqueue/javadoc/com/path/android/jobqueue/BaseJob.html#onCancel()
-[4]: http://path.github.io/android-priority-jobqueue/javadoc/com/path/android/jobqueue/BaseJob.html#getRetryLimit()
+* **Tags** When creating a Job, you can attach it a list of tags, which are just strings. These tags can be used to **cancel** jobs later on if they are not needed anymore.
+
+[1]: http://yigit.github.io/android-priority-jobqueue/javadoc/com/path/android/jobqueue/Job.html#shouldReRunOnThrowable(java.lang.Throwable)
+[2]: http://yigit.github.io/android-priority-jobqueue/javadoc/
+[3]: http://yigit.github.io/android-priority-jobqueue/javadoc/com/path/android/jobqueue/BaseJob.html#onCancel()
+[4]: http://yigit.github.io/android-priority-jobqueue/javadoc/com/path/android/jobqueue/BaseJob.html#getRetryLimit()
