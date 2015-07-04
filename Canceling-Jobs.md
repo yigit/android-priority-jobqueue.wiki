@@ -1,5 +1,3 @@
-# Canceling Jobs:
-
 It is a common requirement that sometimes you notice a Job will not be needed anymore, like when a user leaves an activity or a user cancel an operation.
 
 To achieve this, you can use [job tags][1] to identify your Jobs and later reference them to cancel using [JobManager#cancelJobs][2] or [JobManager#cancelJobsInBackground][3].
