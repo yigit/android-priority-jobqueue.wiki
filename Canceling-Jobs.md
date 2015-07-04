@@ -30,11 +30,12 @@ Here is an example on how you could cancel all jobs created for an Activity when
       @Override
       protected void onStop() {
         super.onStop();
+        // this MUST be async to avoid blocking the main thread
         jobManager.cancelJobsInBackground(null, TagConstraint.ANY, sessionId);
       }
     }
 
-Now, in an activity that extends this `BaseActivity`, you can create jobs that will automatically be cancelled when Activity goes to background as follows:
+Now, we can create an `ActivityBoundJob` which takes `BaseActivity` as a constructor parameter and automatically bounds itself to the given activity.
     
     abstract class ActivityBoundJob extends Job {
       public ActivityBoundJob(BaseActivity activity, Params params) {
