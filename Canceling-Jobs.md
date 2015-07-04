@@ -12,8 +12,14 @@ Here is an example on how you could cancel all jobs created for an Activity when
 
     public class BaseActivity extends Activity {
       ...
-      private String sessionId;
-      private JobManager jobManager; //preferably injected
+      // a random string identifier that is generated when Activity becomes visible
+      private String sessionId; 
+      // preferably injected
+      private JobManager jobManager; 
+
+      public String getSessionId() {
+        return sessionId;
+      }
 
       @Override
       protected void onStart() {
@@ -26,12 +32,15 @@ Here is an example on how you could cancel all jobs created for an Activity when
         super.onStop();
         jobManager.cancelJobsInBackground(null, TagConstraint.ANY, sessionId);
       }
-
-      public void addActivityJob(Job job, Params params) {
-        params.addTags(sessionId);
-      }
     }
 
+Now, in an activity that extends this `BaseActivity`, you can create jobs that will automatically be cancelled when Activity goes to background as follows:
+    
+    abstract class ActivityBoundJob extends Job {
+      public ActivityBoundJob(BaseActivity activity, Params params) {
+        super(params.addTags(activity.getSessionId()));
+      }
+    }
 
 [1]: http://yigit.github.io/android-priority-jobqueue/javadoc/com/path/android/jobqueue/Params.html#addTags(java.lang.String...)
 [2]: http://yigit.github.io/android-priority-jobqueue/javadoc/com/path/android/jobqueue/JobManager.html#cancelJobs(com.path.android.jobqueue.TagConstraint,%20java.lang.String...)
