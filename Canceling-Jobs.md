@@ -14,7 +14,7 @@ You can then cancel the job from elsewhere using
 
     jobManager.cancelJobsInBackground(null, TagConstraint.ANY, "PICKME");
 
-## Cancelling Jobs of an Activity
+## Canceling Jobs of an Activity
 
 Here is an example on how you could cancel all jobs created for an Activity when it becomes invisible. This sample uses `onStart` and `onStop`, but you could also use `onCreate` and `onDestroy`.
 
