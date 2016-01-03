@@ -9,5 +9,6 @@
   * **Job Scheduler**: JobQueue badly needs this but adding new constraints in the current architecture is quite hard. Every time a new constraint is added, it will mean invalidating JobQueue API. Making constraint API more flexible will make this project a lot easier. We may even be able to provide custom constraint logic.
   * **Rewrite resource sharing**: See "synchronization hell" above.
   * **Introduce better observability**: Today, it is really hard to watch the state of a Job. Although it is usually a bad practice, sometimes it is necessary when you want to chain jobs etc. A first step here is to introduce a real id in jobs, more JobManager&Job state callbacks and maybe we can provide utilities for chaining.
+  * **Re-write internal communication**: I did quick prototype on this and looks promising. It requires giving JobManager its own thread but avoid all locking (except the message queue) so should play much better with the scheduler + a lot more easier to avoid locking etc. 
 
 -- `onward!`
