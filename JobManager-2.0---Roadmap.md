@@ -5,7 +5,7 @@
   * Synchronization hell. JobManager's thread model is unnecessarily complex. Multi-threading is already complex but there are many things JobManager could do better. If I re-wrote it today, I would probably use and event driven model between JobManager components and make everything async (as much as possible). This is probably too much of a code change but cleaning up the synchronization logic will be useful.
 
 ## Major Projects
-  * **Timer**: Travis CI creates too many false positives because many tests rely on wall clock to assert. So when the test are run slower than usual, they may fail. This requires creating a proper Time abstraction that tests can control precisely. 
+  * **Timer**: Travis CI creates too many false negatives because many tests rely on wall clock to assert. So when the test are run slower than usual, they may fail. This requires creating a proper Time abstraction that tests can control precisely. 
   * **Job Scheduler**: JobQueue badly needs this but adding new constraints in the current architecture is quite hard. Every time a new constraint is added, it will mean invalidating JobQueue API. Making constraint API more flexible will make this project a lot easier. We may even be able to provide custom constraint logic.
   * **Rewrite resource sharing**: See "synchronization hell" above.
   * **Introduce better observability**: Today, it is really hard to watch the state of a Job. Although it is usually a bad practice, sometimes it is necessary when you want to chain jobs etc. A first step here is to introduce a real id in jobs, more JobManager&Job state callbacks and maybe we can provide utilities for chaining.
