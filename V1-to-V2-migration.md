@@ -21,3 +21,7 @@ In V2, jobs have a String ID that is assigned when the job is created. This is a
 
 ### Constructor
 `JobManager(Context, Configuration)` constructor has been removed since `Configuration` already requires a context. Now, there is only 1 constructor and it receives a `Configuration`.
+
+### JobScheduler and GcmNetworkManager Integration
+JobManager V2 can work with other scheduler to use them to wake up the application. See the related wiki page to enable this for your application.
+[wiki: Integration With Schedulers](https://github.com/yigit/android-priority-jobqueue/wiki/Integration-with-JobScheduler-and-GcmNetworkManager)
