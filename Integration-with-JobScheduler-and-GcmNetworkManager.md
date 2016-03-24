@@ -7,6 +7,8 @@ Because JobManager is not singleton, it cannot provide this functionality withou
 ### Scheduler API
 JobManager V2 introduces a Scheduler API which is used to communicate with external scheduling libraries. It also provides the implementations for the framework's JobScheduler and GCMNetworkManager. If your application is distributed in environments where both of these are unavailable, you can write your own.
 
+## IMPORTANT
+You **MUST** create the JobManager before the service might be invoked. If you are using dependency injection, declare JobManager as a dependency on the service class that you'll create below. If not, you should create the JobManager in your Application's `onCreate` method.
 
 #### Integrating with JobScheduler
 1. Create a service that extends `FrameworkJobSchedulerService`. 
