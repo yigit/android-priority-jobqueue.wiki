@@ -13,10 +13,6 @@ JobManager V2 introduces a Scheduler API which is used to communicate with exter
 
     ``` java
     public class MyJobService extends FrameworkJobSchedulerService {
-      @Override
-      public FrameworkScheduler getScheduler() {
-        return MyApp.getInstance().getFrameworkScheduler();
-      }
     }
     ```
 2. When configuring the JobManager, create a scheduler for your service and set it as the scheduler.
