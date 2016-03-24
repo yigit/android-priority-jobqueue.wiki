@@ -7,8 +7,10 @@ Because JobManager is not singleton, it cannot provide this functionality withou
 ### Scheduler API
 JobManager V2 introduces a Scheduler API which is used to communicate with external scheduling libraries. It also provides the implementations for the framework's JobScheduler and GCMNetworkManager. If your application is distributed in environments where both of these are unavailable, you can write your own.
 
-## IMPORTANT
+## IMPORTANT - Initialization Order
 You **MUST** create the JobManager before the service might be invoked. If you are using dependency injection, declare JobManager as a dependency on the service class that you'll create below. If not, you should create the JobManager in your Application's `onCreate` method.
+
+### Integrations 
 
 #### Integrating with JobScheduler
 1. Create a service that extends `FrameworkJobSchedulerService`. 
@@ -86,3 +88,6 @@ JobScheduler is great but it is available only on Lollipop. JobManager can also 
     compile 'com.google.android.gms:play-services-gcm:8.4.0'
     ```
 **Done**. Now when you create a persistent job, JobManager will make necessary calls to ensure that your job is run when necessary conditions are met.
+
+### Batching
+JobManager tries to minimize number of calls to the scheduler. It achieves this by batching requests based on their time requirements. By default, this batching logic divides jobs into `15` minute groups. Check the api docs for `Configuration#scheduler` to see how you can control this logic.
