@@ -9,16 +9,7 @@ JobManager V2 introduces a Scheduler API which is used to communicate with exter
 
 
 #### Integrating with JobScheduler
-1. When configuring the JobManager, create an instance of `FrameworkScheduler` and set it in your configuration. You also need to keep a reference to this scheduler which will be necessary to later on.
-
-    ``` java
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-      frameworkScheduler = new FrameworkScheduler(MyJobService.class);
-      configurationBuilder.scheduler(frameworkScheduler);
-    }
-    ```
-
-2. Create a service that extends `FrameworkJobSchedulerService`. In that service, you'll have to override the `getScheduler` method and return the scheduler that you've created when configuring the JobManager.
+1. Create a service that extends `FrameworkJobSchedulerService`. 
 
     ``` java
     public class MyJobService extends FrameworkJobSchedulerService {
@@ -26,6 +17,14 @@ JobManager V2 introduces a Scheduler API which is used to communicate with exter
       public FrameworkScheduler getScheduler() {
         return MyApp.getInstance().getFrameworkScheduler();
       }
+    }
+    ```
+2. When configuring the JobManager, create a scheduler for your service and set it as the scheduler.
+
+    ``` java
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+      builder.scheduler(FrameworkJobSchedulerService.createSchedulerFor(this,
+                    MyJobService.class));
     }
     ```
 
@@ -48,23 +47,19 @@ JobManager V2 introduces a Scheduler API which is used to communicate with exter
 #### Integrating with GcmNetworkManager
 JobScheduler is great but it is available only on Lollipop. JobManager can also work with `GCMNetworkManager` which support API Level 9.
 
-1. Create an instance of `GcmScheduler`, keep a reference to it.
+1. Create a service that extends `GcmJobSchedulerService`
+
+    ``` java
+    public class MyGcmJobService extends GcmJobSchedulerService {
+    }
+    ```
+2. When configuring the JobManager, create a scheduler for your service and set it as the scheduler.
 
     ``` java
     int enableGcm = GoogleApiAvailability.getInstance().isGooglePlayServicesAvailable(appContext);
     if (enableGcm == ConnectionResult.SUCCESS) {
-      gcmTaskScheduler = new GcmScheduler(this, MyGcmJobService.class);
-      builder.scheduler(gcmScheduler);
-    }
-    ```
-2. Create a service that extends `GcmJobSchedulerService`
-
-    ``` java
-    public class MyGcmJobService extends GcmJobSchedulerService {
-      @Override
-      public GcmScheduler getScheduler() {
-        return MyApp.getInstance().getGcmScheduler();
-      }
+      builder.scheduler(GcmJobSchedulerService.createSchedulerFor(this,
+                        MyGcmJobService.class), false);
     }
     ```
 
@@ -87,4 +82,9 @@ JobScheduler is great but it is available only on Lollipop. JobManager can also 
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     ```
 
+5. Add a dependency on Gcm in your gradle file. JobManager does **not** depend on GCM since it is a Google service and not available on all devices.
+
+    ``` groovy
+    compile 'com.google.android.gms:play-services-gcm:8.4.0'
+    ```
 **Done**. Now when you create a persistent job, JobManager will make necessary calls to ensure that your job is run when necessary conditions are met.
