@@ -18,18 +18,18 @@ while constructing JobManager, you can provide a [Configuration][1] parameter.
 * **Logs** To be able to see what is going on with jobs, you can provide a [custom logger][14]. Make sure your [isDebugEnabled][15] returns false on production to avoid unnecessary string generation.
 
 [1]: https://github.com/birbit/android-priority-jobqueue/tree/master/jobqueue/src/com/birbit/android/jobqueue/config/Configuration.java
-[2]: http://birbit.github.io/android-priority-jobqueue/javadoc/com/birbit/android/jobqueue/config/Configuration.Builder.html
-[3]: http://birbit.github.io/android-priority-jobqueue/javadoc/com/birbit/android/jobqueue/config/Configuration.Builder.html#minConsumerCount(int)
-[4]: http://birbit.github.io/android-priority-jobqueue/javadoc/com/birbit/android/jobqueue/config/Configuration.Builder.html#maxConsumerCount(int)
-[5]: http://birbit.github.io/android-priority-jobqueue/javadoc/com/birbit/android/jobqueue/config/Configuration.Builder.html#consumerKeepAlive(int)
-[6]: http://birbit.github.io/android-priority-jobqueue/javadoc/com/birbit/android/jobqueue/config/Configuration.Builder.html#queueFactory(com.birbit.android.jobqueue.QueueFactory)
-[7]: http://birbit.github.io/android-priority-jobqueue/javadoc/com/birbit/android/jobqueue/config/Configuration.Builder.html#jobSerializer(com.birbit.android.jobqueue.persistentQueue.sqlite.SqliteJobQueue.JobSerializer)
+[2]: http://yigit.github.io/android-priority-jobqueue/javadoc/com/birbit/android/jobqueue/config/Configuration.Builder.html
+[3]: http://yigit.github.io/android-priority-jobqueue/javadoc/com/birbit/android/jobqueue/config/Configuration.Builder.html#minConsumerCount(int)
+[4]: http://yigit.github.io/android-priority-jobqueue/javadoc/com/birbit/android/jobqueue/config/Configuration.Builder.html#maxConsumerCount(int)
+[5]: http://yigit.github.io/android-priority-jobqueue/javadoc/com/birbit/android/jobqueue/config/Configuration.Builder.html#consumerKeepAlive(int)
+[6]: http://yigit.github.io/android-priority-jobqueue/javadoc/com/birbit/android/jobqueue/config/Configuration.Builder.html#queueFactory(com.birbit.android.jobqueue.QueueFactory)
+[7]: http://yigit.github.io/android-priority-jobqueue/javadoc/com/birbit/android/jobqueue/config/Configuration.Builder.html#jobSerializer(com.birbit.android.jobqueue.persistentQueue.sqlite.SqliteJobQueue.JobSerializer)
 [8]: http://developer.android.com/reference/android/net/ConnectivityManager.html
-[9]: http://birbit.github.io/android-priority-jobqueue/javadoc/com/birbit/android/jobqueue/config/Configuration.Builder.html#networkUtil(com.birbit.android.jobqueue.network.NetworkUtil)
-[10]: http://birbit.github.io/android-priority-jobqueue/javadoc/com/birbit/android/jobqueue/network/NetworkEventProvider.html
-[11]: http://birbit.github.io/android-priority-jobqueue/javadoc/com/birbit/android/jobqueue/config/Configuration.Builder.html#loadFactor(int)
-[12]: http://birbit.github.io/android-priority-jobqueue/javadoc/com/birbit/android/jobqueue/config/Configuration.Builder.html#injector(com.birbit.android.jobqueue.di.DependencyInjector)
-[13]: http://birbit.github.io/android-priority-jobqueue/javadoc/com/birbit/android/jobqueue/config/Configuration.Builder.html#id(java.lang.String)
-[14]: http://birbit.github.io/android-priority-jobqueue/javadoc/com/birbit/android/jobqueue/config/Configuration.Builder.html#customLogger(com.birbit.android.jobqueue.log.CustomLogger)
-[15]: http://birbit.github.io/android-priority-jobqueue/javadoc/com/birbit/android/jobqueue/log/CustomLogger.html#isDebugEnabled()
+[9]: http://yigit.github.io/android-priority-jobqueue/javadoc/com/birbit/android/jobqueue/config/Configuration.Builder.html#networkUtil(com.birbit.android.jobqueue.network.NetworkUtil)
+[10]: http://yigit.github.io/android-priority-jobqueue/javadoc/com/birbit/android/jobqueue/network/NetworkEventProvider.html
+[11]: http://yigit.github.io/android-priority-jobqueue/javadoc/com/birbit/android/jobqueue/config/Configuration.Builder.html#loadFactor(int)
+[12]: http://yigit.github.io/android-priority-jobqueue/javadoc/com/birbit/android/jobqueue/config/Configuration.Builder.html#injector(com.birbit.android.jobqueue.di.DependencyInjector)
+[13]: http://yigit.github.io/android-priority-jobqueue/javadoc/com/birbit/android/jobqueue/config/Configuration.Builder.html#id(java.lang.String)
+[14]: http://yigit.github.io/android-priority-jobqueue/javadoc/com/birbit/android/jobqueue/config/Configuration.Builder.html#customLogger(com.birbit.android.jobqueue.log.CustomLogger)
+[15]: http://yigit.github.io/android-priority-jobqueue/javadoc/com/birbit/android/jobqueue/log/CustomLogger.html#isDebugEnabled()
 [16]: https://github.com/yigit/android-priority-jobqueue/wiki/Integration-with-JobScheduler-and-GcmNetworkManager
