@@ -23,7 +23,7 @@ new Params(1)
 
 * ** Single Instance Jobs ** It is a common requirement to have a single instance of particular jobs so that if you create multiple instances of it, only 1 will run / wait in the queue at a given time. You can achieve this via `params#singleInstanceBy`. When a job is added with the same single instance tag, if there is an existing job that is waiting in the queue, the new job will instantly be cancelled after its `onAdded` method is called. If the previous job is already running, the new job will be added and already running job will be cancelled if it fails or nothing will happen if it finishes without an error.
 
-[1]: http://yigit.github.io/android-priority-jobqueue/javadoc/com/path/android/jobqueue/Job.html#shouldReRunOnThrowable(java.lang.Throwable, int, int)
+[1]: http://yigit.github.io/android-priority-jobqueue/javadoc/com/path/android/jobqueue/Job.html#shouldReRunOnThrowable(java.lang.Throwable,int,int)
 [2]: http://yigit.github.io/android-priority-jobqueue/javadoc/
 [3]: http://yigit.github.io/android-priority-jobqueue/javadoc/com/path/android/jobqueue/BaseJob.html#onCancel(int)
 [4]: http://yigit.github.io/android-priority-jobqueue/javadoc/com/path/android/jobqueue/BaseJob.html#getRetryLimit()
