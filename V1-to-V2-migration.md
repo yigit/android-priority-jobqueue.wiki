@@ -16,7 +16,7 @@ In V2, jobs have a String ID that is assigned when the job is created. This is a
 
 ### Removed deprecated methods
 #### Job#onCancel
-`Job#onCancel` has been replaced with `Job#onCancel(CancelReason)`.
+`Job#onCancel` has been replaced with `Job#onCancel(@CancelReason int, Throwable)`.
 #### boolean Job#shouldReRunOnThrowable
 `Job#shouldReRunOnThrowable` that returns a `boolean` was deprecated previous and has been removed in v2. The new API allows you to return a `RetryConstraint` which gives more power in terms of how the failure should be handled.
 
@@ -26,3 +26,6 @@ In V2, jobs have a String ID that is assigned when the job is created. This is a
 ### JobScheduler and GcmNetworkManager Integration
 JobManager V2 can work with other scheduler to use them to wake up the application. See the related wiki page to enable this for your application.
 [wiki: Integration With Schedulers](https://github.com/yigit/android-priority-jobqueue/wiki/Integration-with-JobScheduler-and-GcmNetworkManager)
+
+### CustomLogger
+A new log method `CustomLogger#v(String text, Object... args)` has been added to decrease the noise in JobQueue debug logs. 
