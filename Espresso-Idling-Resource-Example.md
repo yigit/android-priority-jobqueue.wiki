@@ -1,5 +1,5 @@
 ``` java
-final IdlingResource.ResourceCallback[] resourceCallbacks = new IdlingResource.ResourceCallback[1];
+    final IdlingResource.ResourceCallback[] resourceCallbacks = new IdlingResource.ResourceCallback[1];
         jobManager.addCallback(new JobManagerCallbackAdapter() {
             @Override
             public void onJobAdded(@NonNull Job job) {
