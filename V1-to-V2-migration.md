@@ -2,9 +2,6 @@ V2 of JobManager includes major changes and moving to v2 is not as simple as cha
 This WIKI is created to make this transition easier.
 First, checkout the [v2 roadmap](https://github.com/yigit/android-priority-jobqueue/wiki/JobManager-2.0---Roadmap).
 
-### DISCLAIMER:
-This is a WIP document. I've been a bad kid and didn't take enough notes while implementing V2 so some things might be missing. Please send pull requests and I'll keep the document up-to-date.
-
 ## New Package
 Since making the project independent, I've moved the package from `com.path` to `com.birbit` domain. There 150+ files changed in v2 (mostly tests), a complete new internal architecture and a major rewrite. A simple replace of `com.path.android.jobqueue` to `com.birbit.android.jobqueue` should be sufficient.
 
